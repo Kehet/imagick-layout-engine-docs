@@ -5,6 +5,12 @@ description: ColumnContainer
 
 `ColumnContainer` lays out its child items vertically in a single column. It divides the available width among children, optionally honoring fixed heights for items that specify a `size`, and then draws each child side-by-side.
 
+## Gap
+
+```php
+$container->setGap(20); // 20px vertical space between items
+```
+
 ## Example
 ```php
 $container = new ColumnContainer;

@@ -5,6 +5,12 @@ description: RowContainer
 
 `RowContainer` lays out its child items horizontally in a single row. It divides the available width among children, optionally honoring fixed widths for items that specify a `size`, and then draws each child side-by-side.
 
+## Gap
+
+```php
+$container->setGap(20); // 20px horizontal space between items
+```
+
 ## Example
 ```php
 $container = new RowContainer;
