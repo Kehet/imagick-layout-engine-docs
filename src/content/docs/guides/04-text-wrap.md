@@ -12,7 +12,7 @@ description: Drawing a text with wrap
 ```php
 <?php
 
-use Kehet\ImagickLayoutEngine\Containers\RowContainer;
+use Kehet\ImagickLayoutEngine\Containers\ColumnContainer;
 use Kehet\ImagickLayoutEngine\Items\TextWrap;
 
 $width = 1500;
@@ -54,5 +54,5 @@ $root->draw($imagick, 0, 0, $width, $height);
 // Output image as png to file
 
 $imagick->setImageFormat('png');
-$imagick->writeImage(__DIR__.'/text-wrap.png');
+$imagick->writeImage(__DIR__.'/04-text-wrap.png');
 ```

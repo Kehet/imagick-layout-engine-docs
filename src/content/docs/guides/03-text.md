@@ -59,5 +59,5 @@ $root->draw($imagick, 0, 0, $width, $height);
 // Output image as png to file
 
 $imagick->setImageFormat('png');
-$imagick->writeImage(__DIR__.'/03-test.png');
+$imagick->writeImage(__DIR__.'/03-text.png');
 ```
