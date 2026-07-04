@@ -12,6 +12,8 @@ description: Drawing a text with wrap
 ```php
 <?php
 
+require 'vendor/autoload.php';
+
 use Kehet\ImagickLayoutEngine\Containers\ColumnContainer;
 use Kehet\ImagickLayoutEngine\Items\TextWrap;
 

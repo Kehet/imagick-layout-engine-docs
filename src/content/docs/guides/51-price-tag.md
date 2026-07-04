@@ -17,6 +17,7 @@ require 'vendor/autoload.php';
 use Kehet\ImagickLayoutEngine\Containers\ColumnContainer;
 use Kehet\ImagickLayoutEngine\Containers\RowContainer;
 use Kehet\ImagickLayoutEngine\Enums\Gravity;
+use Kehet\ImagickLayoutEngine\Enums\ImageMode;
 use Kehet\ImagickLayoutEngine\Items\Image;
 use Kehet\ImagickLayoutEngine\Items\Text;
 
@@ -59,7 +60,8 @@ $cell1->addItem(
 $column1->addItem($cell1);
 $column1->addItem(
     new Image(
-        'example-ean.png'
+        'example-ean.png',
+        ImageMode::FIT
     )
 );
 
