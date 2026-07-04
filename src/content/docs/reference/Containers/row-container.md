@@ -22,3 +22,5 @@ $container->addItem(new Rectangle(draw(fill: '#450a0a')));
 // Draw container onto image
 $container->draw($imagick, $x, $y, $width, $height);
 ```
+
+![Four rectangles placed side-by-side horizontally, each taking an equal share of the width](../../../../assets/row-container.png)

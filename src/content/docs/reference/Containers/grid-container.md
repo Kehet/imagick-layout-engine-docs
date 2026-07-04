@@ -47,6 +47,8 @@ $container->addItem(new Rectangle(draw(fill: '#7f1d1d')));
 $container->draw($imagick, $x, $y, $width, $height);
 ```
 
+![A 3-column grid with five rectangles; the first four fill the top row and the first cell of the second row, the fifth fills the next cell, and the last cell is left empty](../../../../assets/grid-container.png)
+
 This produces a 3-column grid: the first four rectangles fill the top row and the first cell of the second row, and the fifth rectangle fills the next cell — the last cell of the second row is left empty since there's no sixth item.
 
 ## Limitations

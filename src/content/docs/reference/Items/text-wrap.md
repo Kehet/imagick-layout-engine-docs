@@ -42,6 +42,8 @@ $text->setBorder($drawBorder);
 $text->draw($imagick, $x, $y, $width, $height);
 ```
 
+![The text "Hello World" wrapped onto two lines to fit a narrow box, with margin, padding, and a red border](../../../../assets/text-wrap.png)
+
 ## Notes and limitations
 - Wrapping is word‑based (splits on spaces); hyphenation and character‑level breaking are not implemented.
 - If the text still doesn’t fit at `minFontSize`, excess lines are not drawn (no ellipsis).

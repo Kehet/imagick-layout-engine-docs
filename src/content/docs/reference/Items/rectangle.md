@@ -21,3 +21,5 @@ $rectangle->setBorder($drawBorder);
 // Draw rectangle onto image
 $rectangle->draw($imagick, $x, $y, $width, $height);
 ```
+
+![A red rectangle with margin, padding, and a black border](../../../../assets/rectangle.png)

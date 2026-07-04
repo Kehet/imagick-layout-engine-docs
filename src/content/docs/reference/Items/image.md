@@ -40,3 +40,5 @@ $image->setBorder($drawBorder);
 // Draw rectangle onto image
 $image->draw($imagick, $x, $y, $width, $height);
 ```
+
+![A photo scaled to fill its box with FILL mode, with margin, padding, and a black border](../../../../assets/image.png)

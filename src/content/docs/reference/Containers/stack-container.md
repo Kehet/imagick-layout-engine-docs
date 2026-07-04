@@ -14,3 +14,5 @@ $container->addItem(new Text(draw(fill: '#fff'), 'Text over image', initialFontS
 // Draw container onto image
 $container->draw($imagick, $x, $y, $width, $height);
 ```
+
+![White centered text drawn on top of a background image](../../../../assets/stack-container.png)

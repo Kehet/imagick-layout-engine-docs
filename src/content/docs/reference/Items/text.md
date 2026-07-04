@@ -41,3 +41,5 @@ $text->setBorder($drawBorder);
 // Draw onto image
 $text->draw($imagick, $x, $y, $width, $height);
 ```
+
+![The text "Hello World" centered in its box, with margin, padding, and a red border](../../../../assets/text.png)
