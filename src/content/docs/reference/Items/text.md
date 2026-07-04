@@ -37,9 +37,15 @@ $text = new Text(
 $text->setMargin(10);
 $text->setPadding(8);
 $text->setBorder($drawBorder);
+$text->setLetterSpacing(2);
+$text->setWordSpacing(10);
 
 // Draw onto image
 $text->draw($imagick, $x, $y, $width, $height);
 ```
 
 ![The text "Hello World" centered in its box, with margin, padding, and a red border](../../../../assets/text.png)
+
+## Letter and word spacing
+- `setLetterSpacing(float $spacing)` adds extra space, in pixels, between characters (proxies `ImagickDraw::setTextKerning()`).
+- `setWordSpacing(float $spacing)` adds extra space, in pixels, between words (proxies `ImagickDraw::setTextInterwordSpacing()`).

@@ -37,6 +37,9 @@ $text = new TextWrap(
 $text->setMargin(10);
 $text->setPadding(8);
 $text->setBorder($drawBorder);
+$text->setLetterSpacing(2);
+$text->setWordSpacing(10);
+$text->setLineSpacing(6);
 
 // Draw onto image
 $text->draw($imagick, $x, $y, $width, $height);
@@ -44,8 +47,12 @@ $text->draw($imagick, $x, $y, $width, $height);
 
 ![The text "Hello World" wrapped onto two lines to fit a narrow box, with margin, padding, and a red border](../../../../assets/text-wrap.png)
 
+## Letter, word, and line spacing
+- `setLetterSpacing(float $spacing)` adds extra space, in pixels, between characters (proxies `ImagickDraw::setTextKerning()`).
+- `setWordSpacing(float $spacing)` adds extra space, in pixels, between words (proxies `ImagickDraw::setTextInterwordSpacing()`).
+- `setLineSpacing(int $spacing)` adds extra space, in pixels, between wrapped lines, on top of the font metrics text height.
+
 ## Notes and limitations
 - Wrapping is word‑based (splits on spaces); hyphenation and character‑level breaking are not implemented.
 - If the text still doesn’t fit at `minFontSize`, excess lines are not drawn (no ellipsis).
-- Line spacing equals the font metrics text height; custom line spacing isn’t exposed.
 - Explicit newlines in the input aren’t specially handled (the implementation splits by spaces). If you need manual breaks, consider splitting text and drawing multiple `TextWrap` blocks or extend the class.
