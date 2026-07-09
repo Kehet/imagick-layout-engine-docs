@@ -107,3 +107,39 @@ $root->draw($imagick, 0, 0, $width, $height);
 $imagick->setImageFormat('png');
 $imagick->writeImage(__DIR__ . '/51-price-tag.png');
 ```
+
+## Template
+
+The same layout as a [template](/imagick-layout-engine-docs/reference/03-templates/), with one gap: the PHP puts the red/black text in italics via `ImagickDraw::setFontStyle()`, but templates build their `ImagickDraw` through the [`draw()` helper](/imagick-layout-engine-docs/reference/02-helpers/), which has no `fontStyle` parameter — there's no way to request italics from a template node, so this version renders upright text instead:
+
+```json
+{
+    "type": "row",
+    "children": [
+        {
+            "type": "column",
+            "margin": {"right": 10},
+            "children": [
+                {
+                    "type": "column",
+                    "border": {"stroke": "red", "strokeWidth": 5},
+                    "padding": 5,
+                    "children": [
+                        {"type":"text","text":"YOU SAVE:","fill":"red","fontSize":20,"size":30},
+                        {"type":"text","text":"1,00 €","fill":"red","gravity":"right"}
+                    ]
+                },
+                {"type":"image","file":"example-ean.png","mode":"fit"}
+            ]
+        },
+        {
+            "type": "column",
+            "children": [
+                {"type":"text","text":"Special Price:","fill":"black","fontSize":30,"size":50},
+                {"type":"text","text":"1,97 €","stroke":"black","fontSize":100,"gravity":"center"},
+                {"type":"text","text":"Cranberry Juice 1 L","stroke":"black","fontSize":20,"gravity":"center","size":40}
+            ]
+        }
+    ]
+}
+```

@@ -61,3 +61,39 @@ $root->draw($imagick, 0, 0, $width, $height);
 $imagick->setImageFormat('png');
 $imagick->writeImage(__DIR__.'/07-border.png');
 ```
+
+## Template
+
+The same layout as a [template](/imagick-layout-engine-docs/reference/03-templates/):
+
+```json
+{
+    "type": "row",
+    "border": {"stroke": "#282828", "strokeWidth": 30},
+    "children": [
+        {
+            "type": "column",
+            "margin": 10,
+            "border": {
+                "top": {"stroke": "#926E1C", "strokeWidth": 30},
+                "right": {"stroke": "#657F75", "strokeWidth": 30},
+                "bottom": {"stroke": "#895765", "strokeWidth": 30},
+                "left": {"stroke": "#A02F21", "strokeWidth": 30}
+            },
+            "children": [
+                {"type":"rectangle","fill":"#fb4934"},
+                {"type":"rectangle","fill":"#b8bb26"}
+            ]
+        },
+        {
+            "type": "column",
+            "margin": 10,
+            "border": {"stroke": "#727521", "strokeWidth": 30},
+            "children": [
+                {"type":"rectangle","fill":"#8ec07c"},
+                {"type":"rectangle","fill":"#fe8019","border":{"stroke":"#895765","strokeWidth":30}}
+            ]
+        }
+    ]
+}
+```

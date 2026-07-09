@@ -42,3 +42,19 @@ $image->draw($imagick, $x, $y, $width, $height);
 ```
 
 ![A photo scaled to fill its box with FILL mode, with margin, padding, and a black border](../../../../assets/image.png)
+
+## Template
+
+The same image as a [template](/imagick-layout-engine-docs/reference/03-templates/):
+
+```json
+{
+    "type": "image",
+    "file": "image.jpg",
+    "mode": "fill",
+    "gravity": "center",
+    "margin": 10,
+    "padding": 8,
+    "border": { "stroke": "black", "strokeWidth": 10 }
+}
+```

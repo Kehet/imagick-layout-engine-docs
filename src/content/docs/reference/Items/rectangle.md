@@ -23,3 +23,17 @@ $rectangle->draw($imagick, $x, $y, $width, $height);
 ```
 
 ![A red rectangle with margin, padding, and a black border](../../../../assets/rectangle.png)
+
+## Template
+
+The same rectangle as a [template](/imagick-layout-engine-docs/reference/03-templates/):
+
+```json
+{
+    "type": "rectangle",
+    "fill": "red",
+    "margin": 10,
+    "padding": 8,
+    "border": { "stroke": "black", "strokeWidth": 10 }
+}
+```

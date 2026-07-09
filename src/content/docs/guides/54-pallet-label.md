@@ -153,3 +153,112 @@ Each block is a plain `ColumnContainer`; the rule lines between them are just `s
 and 2, rather than a full border on every cell or a separate `Rectangle` divider. The contents block uses a
 `GridContainer` for its label/value pairs, and the tracking number reuses the same placeholder barcode image as
 the [other](/guides/50-shipping-label/) [label](/guides/51-price-tag/) guides.
+
+## Template
+
+The same layout as a [template](/imagick-layout-engine-docs/reference/03-templates/). The `fieldLabel()`/`fieldValue()` helpers have no template equivalent, so their styling (`fill`, `font`, `fontSize`, `letterSpacing`) is repeated on every label/value node below, and `setBorderBottom()` becomes a `border` object with only a `bottom` key:
+
+```json
+{
+    "type": "column",
+    "border": {"stroke": "black", "strokeWidth": 5},
+    "padding": 30,
+    "children": [
+        {
+            "type": "column",
+            "border": {"bottom": {"stroke": "black", "strokeWidth": 3}},
+            "padding": {"top": 0, "right": 0, "bottom": 20, "left": 0},
+            "gap": 16,
+            "size": 320,
+            "children": [
+                {"type":"text","text":"SHIP FROM","fill":"#4b5563","font":"DejaVu-Sans","fontSize":18,"letterSpacing":2,"size":24},
+                {"type":"text-wrap","text":"ACME Distribution Ltd\nTeollisuuskatu 9\n00510 Helsinki, Finland","fill":"black","font":"DejaVu-Sans-Bold","fontSize":22,"size":80},
+                {
+                    "type": "row",
+                    "size": 140,
+                    "children": [
+                        {
+                            "type": "column",
+                            "gap": 10,
+                            "children": [
+                                {"type":"text","text":"SHIP TO","fill":"#4b5563","font":"DejaVu-Sans","fontSize":18,"letterSpacing":2,"size":24},
+                                {"type":"text-wrap","text":"Nordic Retail Group\nWarehouse 4, Logistikvagen 22\n164 40 Kista, Sweden","fill":"black","font":"DejaVu-Sans-Bold","fontSize":30}
+                            ]
+                        },
+                        {
+                            "type": "column",
+                            "gap": 10,
+                            "size": 220,
+                            "children": [
+                                {"type":"text","text":"PURCHASE ORDER","fill":"#4b5563","font":"DejaVu-Sans","fontSize":18,"letterSpacing":2,"size":24},
+                                {"type":"text-wrap","text":"4471258","fill":"black","font":"DejaVu-Sans-Bold","fontSize":30}
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "column",
+            "border": {"bottom": {"stroke": "black", "strokeWidth": 3}},
+            "padding": {"top": 20, "right": 0, "bottom": 20, "left": 0},
+            "gap": 16,
+            "size": 260,
+            "children": [
+                {"type":"text","text":"CONTENTS","fill":"#4b5563","font":"DejaVu-Sans","fontSize":18,"letterSpacing":2,"size":24},
+                {"type":"text-wrap","text":"Organic Cranberry Juice 1 L x 24","fill":"black","font":"DejaVu-Sans-Bold","fontSize":28,"size":40},
+                {
+                    "type": "grid",
+                    "templateColumns": [null, null],
+                    "gap": [14, 30],
+                    "size": 160,
+                    "children": [
+                        {
+                            "type": "column",
+                            "gap": 2,
+                            "children": [
+                                {"type":"text","text":"PRODUCT CODE","fill":"#4b5563","font":"DejaVu-Sans","fontSize":18,"letterSpacing":2,"size":22},
+                                {"type":"text-wrap","text":"10614141122763","fill":"black","font":"DejaVu-Sans-Bold","fontSize":24}
+                            ]
+                        },
+                        {
+                            "type": "column",
+                            "gap": 2,
+                            "children": [
+                                {"type":"text","text":"QUANTITY","fill":"#4b5563","font":"DejaVu-Sans","fontSize":18,"letterSpacing":2,"size":22},
+                                {"type":"text-wrap","text":"24 EA","fill":"black","font":"DejaVu-Sans-Bold","fontSize":24}
+                            ]
+                        },
+                        {
+                            "type": "column",
+                            "gap": 2,
+                            "children": [
+                                {"type":"text","text":"BATCH/LOT","fill":"#4b5563","font":"DejaVu-Sans","fontSize":18,"letterSpacing":2,"size":22},
+                                {"type":"text-wrap","text":"LOT2547","fill":"black","font":"DejaVu-Sans-Bold","fontSize":24}
+                            ]
+                        },
+                        {
+                            "type": "column",
+                            "gap": 2,
+                            "children": [
+                                {"type":"text","text":"BEST BEFORE","fill":"#4b5563","font":"DejaVu-Sans","fontSize":18,"letterSpacing":2,"size":22},
+                                {"type":"text-wrap","text":"2026-12-31","fill":"black","font":"DejaVu-Sans-Bold","fontSize":24}
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "column",
+            "padding": {"top": 20, "right": 0, "bottom": 0, "left": 0},
+            "gap": 10,
+            "children": [
+                {"type":"text","text":"TRACKING NUMBER","fill":"#4b5563","font":"DejaVu-Sans","fontSize":18,"letterSpacing":2,"size":24},
+                {"type":"image","file":"example-code-128.png","mode":"fit","size":190},
+                {"type":"text","text":"3 0614141 812345678 6","fill":"black","font":"DejaVu-Sans-Bold","fontSize":30,"gravity":"center","letterSpacing":2,"size":44}
+            ]
+        }
+    ]
+}
+```

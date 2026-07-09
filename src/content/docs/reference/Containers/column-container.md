@@ -24,3 +24,19 @@ $container->draw($imagick, $x, $y, $width, $height);
 ```
 
 ![Four rectangles stacked vertically, each taking an equal share of the height](../../../../assets/column-container.png)
+
+## Template
+
+The same layout as a [template](/imagick-layout-engine-docs/reference/03-templates/):
+
+```json
+{
+    "type": "column",
+    "children": [
+        { "type": "rectangle", "fill": "#fee2e2" },
+        { "type": "rectangle", "fill": "#fca5a5" },
+        { "type": "rectangle", "fill": "#dc2626" },
+        { "type": "rectangle", "fill": "#450a0a" }
+    ]
+}
+```

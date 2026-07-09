@@ -81,3 +81,102 @@ $root->draw($imagick, 0, 0, $width, $height);
 $imagick->setImageFormat('png');
 $imagick->writeImage(__DIR__ . '/06-image-gravity.png');
 ```
+
+## Template
+
+The same layout as a [template](/imagick-layout-engine-docs/reference/03-templates/). Templates have no equivalent to the `createGravityDemoContainer()` helper — a JSON tree has no loops or functions — so each of the nine demo cells is written out in full:
+
+```json
+{
+    "type": "column",
+    "children": [
+        {
+            "type": "row",
+            "children": [
+                {
+                    "type": "column",
+                    "margin": 10,
+                    "children": [
+                        {"type":"image","file":"example-image-large.jpeg","gravity":"top"},
+                        {"type":"text","text":"gravity=top\nmode=none","fill":"black","gravity":"center"}
+                    ]
+                },
+                {
+                    "type": "column",
+                    "margin": 10,
+                    "children": [
+                        {"type":"image","file":"example-image-large.jpeg","gravity":"center"},
+                        {"type":"text","text":"gravity=center\nmode=none","fill":"black","gravity":"center"}
+                    ]
+                },
+                {
+                    "type": "column",
+                    "margin": 10,
+                    "children": [
+                        {"type":"image","file":"example-image-large.jpeg","gravity":"bottom"},
+                        {"type":"text","text":"gravity=bottom\nmode=none","fill":"black","gravity":"center"}
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "row",
+            "children": [
+                {
+                    "type": "column",
+                    "margin": 10,
+                    "children": [
+                        {"type":"image","file":"example-image-small.jpeg","mode":"fit","gravity":"left"},
+                        {"type":"text","text":"gravity=left\nmode=fit","fill":"black","gravity":"center"}
+                    ]
+                },
+                {
+                    "type": "column",
+                    "margin": 10,
+                    "children": [
+                        {"type":"image","file":"example-image-small.jpeg","mode":"fit","gravity":"center"},
+                        {"type":"text","text":"gravity=center\nmode=fit","fill":"black","gravity":"center"}
+                    ]
+                },
+                {
+                    "type": "column",
+                    "margin": 10,
+                    "children": [
+                        {"type":"image","file":"example-image-small.jpeg","mode":"fit","gravity":"right"},
+                        {"type":"text","text":"gravity=right\nmode=fit","fill":"black","gravity":"center"}
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "row",
+            "children": [
+                {
+                    "type": "column",
+                    "margin": 10,
+                    "children": [
+                        {"type":"image","file":"example-image-large.jpeg","mode":"fill","gravity":"top"},
+                        {"type":"text","text":"gravity=top\nmode=fill","fill":"black","gravity":"center"}
+                    ]
+                },
+                {
+                    "type": "column",
+                    "margin": 10,
+                    "children": [
+                        {"type":"image","file":"example-image-large.jpeg","mode":"fill","gravity":"center"},
+                        {"type":"text","text":"gravity=center\nmode=fill","fill":"black","gravity":"center"}
+                    ]
+                },
+                {
+                    "type": "column",
+                    "margin": 10,
+                    "children": [
+                        {"type":"image","file":"example-image-large.jpeg","mode":"fill","gravity":"bottom"},
+                        {"type":"text","text":"gravity=bottom\nmode=fill","fill":"black","gravity":"center"}
+                    ]
+                }
+            ]
+        }
+    ]
+}
+```

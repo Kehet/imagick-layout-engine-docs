@@ -101,3 +101,76 @@ $root->draw($imagick, 0, 0, $width, $height);
 $imagick->setImageFormat('png');
 $imagick->writeImage(__DIR__.'/50-shipping-label.png');
 ```
+
+## Template
+
+The same layout as a [template](/imagick-layout-engine-docs/reference/03-templates/). JSON has no `ceil($width / 4)` expression, so the `"From"`/`"To"` label column's forced size is written out as the plain number it evaluates to (250):
+
+```json
+{
+    "type": "column",
+    "border": {"stroke": "black", "strokeWidth": 10},
+    "children": [
+        {"type":"text","text":"Acme Corporation\nTools","stroke":"black","border":{"stroke":"black","strokeWidth":10},"padding":10},
+        {
+            "type": "row",
+            "children": [
+                {
+                    "type": "column",
+                    "border": {"stroke": "black", "strokeWidth": 10},
+                    "children": [
+                        {"type":"text","text":"Item No.","stroke":"black","gravity":"center"},
+                        {"type":"text","text":"SD6358","stroke":"black","gravity":"center"}
+                    ]
+                },
+                {
+                    "type": "column",
+                    "border": {"stroke": "black", "strokeWidth": 10},
+                    "children": [
+                        {"type":"text","text":"Stock No.","stroke":"black","gravity":"center"},
+                        {"type":"text","text":"T75489E3","stroke":"black","gravity":"center"}
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "row",
+            "border": {"stroke": "black", "strokeWidth": 10},
+            "children": [
+                {"type":"text","text":"From","stroke":"black","gravity":"center","size":250},
+                {"type":"text-wrap","text":"ABC Company Mannerheimintie 13 00100 Helsinki FINLAND","stroke":"black","gravity":"left"}
+            ]
+        },
+        {
+            "type": "row",
+            "border": {"stroke": "black", "strokeWidth": 10},
+            "children": [
+                {"type":"text","text":"To","stroke":"black","gravity":"center","size":250},
+                {"type":"text-wrap","text":"XYZ Company Mannerheimintie 13 00100 Helsinki FINLAND","stroke":"black","gravity":"left"}
+            ]
+        },
+        {
+            "type": "row",
+            "children": [
+                {
+                    "type": "column",
+                    "border": {"stroke": "black", "strokeWidth": 10},
+                    "children": [
+                        {"type":"text","text":"Ref Code","stroke":"black","gravity":"center"},
+                        {"type":"text","text":"5544060","stroke":"black","gravity":"center"}
+                    ]
+                },
+                {
+                    "type": "column",
+                    "border": {"stroke": "black", "strokeWidth": 10},
+                    "children": [
+                        {"type":"text","text":"Batch No.","stroke":"black","gravity":"center"},
+                        {"type":"text","text":"TH/23015D","stroke":"black","gravity":"center"}
+                    ]
+                }
+            ]
+        },
+        {"type":"image","file":"example-code-128.png","mode":"fit","border":{"stroke":"black","strokeWidth":10},"padding":10,"size":300}
+    ]
+}
+```

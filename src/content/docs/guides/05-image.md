@@ -52,3 +52,18 @@ $root->draw($imagick, 0, 0, $width, $height);
 $imagick->setImageFormat('png');
 $imagick->writeImage(__DIR__.'/05-image.png');
 ```
+
+## Template
+
+The same layout as a [template](/imagick-layout-engine-docs/reference/03-templates/):
+
+```json
+{
+    "type": "column",
+    "children": [
+        {"type":"image","file":"example-image-large.jpeg"},
+        {"type":"image","file":"example-image-large.jpeg","mode":"fill"},
+        {"type":"image","file":"example-image-large.jpeg","mode":"fit"}
+    ]
+}
+```

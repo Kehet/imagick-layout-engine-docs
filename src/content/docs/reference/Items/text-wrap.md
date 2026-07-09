@@ -56,3 +56,25 @@ $text->draw($imagick, $x, $y, $width, $height);
 - Wrapping is word‑based (splits on spaces); hyphenation and character‑level breaking are not implemented.
 - If the text still doesn’t fit at `minFontSize`, excess lines are not drawn (no ellipsis).
 - Explicit newlines in the input aren’t specially handled (the implementation splits by spaces). If you need manual breaks, consider splitting text and drawing multiple `TextWrap` blocks or extend the class.
+
+## Template
+
+The same text as a [template](/imagick-layout-engine-docs/reference/03-templates/):
+
+```json
+{
+    "type": "text-wrap",
+    "text": "Hello World",
+    "fill": "black",
+    "font": "DejaVu-Sans",
+    "fontSize": 72,
+    "minFontSize": 24,
+    "gravity": "center",
+    "margin": 10,
+    "padding": 8,
+    "border": { "stroke": "red", "strokeWidth": 10 },
+    "letterSpacing": 2,
+    "wordSpacing": 10,
+    "lineSpacing": 6
+}
+```

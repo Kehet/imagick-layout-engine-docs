@@ -61,3 +61,18 @@ $root->draw($imagick, 0, 0, $width, $height);
 $imagick->setImageFormat('png');
 $imagick->writeImage(__DIR__.'/03-text.png');
 ```
+
+## Template
+
+The same layout as a [template](/imagick-layout-engine-docs/reference/03-templates/):
+
+```json
+{
+    "type": "column",
+    "children": [
+        {"type":"text","text":"Lorem Ipsum Dolor","fill":"black","fontSize":120},
+        {"type":"text","text":"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec elementum vulputate eros at rutrum.","fill":"black"},
+        {"type":"text","text":"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce iaculis aliquam pulvinar. Donec dictum mollis volutpat. Nulla facilisi. Nulla egestas hendrerit lobortis. Proin tincidunt interdum eros a pharetra. Nam tincidunt, justo eget pulvinar consequat, velit tortor iaculis urna, in vulputate libero ipsum at ante. ","fill":"black"}
+    ]
+}
+```

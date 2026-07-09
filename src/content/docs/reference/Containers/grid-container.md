@@ -55,3 +55,22 @@ This produces a 3-column grid: the first four rectangles fill the top row and th
 
 - No `align-items`/`justify-items`: children always fill their entire cell.
 - No CSS `fr`-style weighting: all `null` tracks share the remaining space equally.
+
+## Template
+
+The same layout as a [template](/imagick-layout-engine-docs/reference/03-templates/):
+
+```json
+{
+    "type": "grid",
+    "templateColumns": [null, null, null],
+    "gap": 10,
+    "children": [
+        { "type": "rectangle", "fill": "#fee2e2" },
+        { "type": "rectangle", "fill": "#fca5a5" },
+        { "type": "rectangle", "fill": "#dc2626" },
+        { "type": "rectangle", "fill": "#450a0a" },
+        { "type": "rectangle", "fill": "#7f1d1d" }
+    ]
+}
+```

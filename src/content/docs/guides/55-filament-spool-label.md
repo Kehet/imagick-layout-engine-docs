@@ -118,3 +118,48 @@ $imagick->writeImage(__DIR__ . '/55-filament-spool-label.png');
 The key/value pair uses two `Text` items in a `RowContainer` with `minFontSize` so the settings shrink together
 rather than each column scaling independently, and the QR code reuses the same placeholder image as the
 [QR code guide](/guides/99-qr-code/).
+
+## Template
+
+The same layout as a [template](/imagick-layout-engine-docs/reference/03-templates/). One quirk from the PHP carries over here: the header is built with `$draw->setFont('DejaVu-Sans-Bold')`, but that `ImagickDraw` is the same object (by reference) reused for the key/value text below it, and the later `$draw->setFont('DejaVu-Sans')` call mutates it before anything actually draws — so the header renders in the regular weight too, same as the published output. Every node below gets its own independent `ImagickDraw`, so the header is written with `"font": "DejaVu-Sans"` to match:
+
+```json
+{
+    "type": "column",
+    "gap": 10,
+    "margin": 10,
+    "children": [
+        {
+            "type": "row",
+            "gap": 20,
+            "size": 100,
+            "children": [
+                {"type":"text","text":"Acme Filaments Ltd.\nOrange no. 5 - PLA","fill":"black","font":"DejaVu-Sans"},
+                {"type":"text","text":"#3","fill":"black","font":"DejaVu-Sans","gravity":"center","size":75}
+            ]
+        },
+        {
+            "type": "row",
+            "gap": 10,
+            "children": [
+                {"type":"image","file":"example-qr.png","mode":"fill"},
+                {
+                    "type": "column",
+                    "gap": 20,
+                    "children": [
+                        {
+                            "type": "row",
+                            "gap": 10,
+                            "children": [
+                                {"type":"text","text":"Spool\nNozzle\nHeatbed\nDiameter\nLot Nr","fill":"black","font":"DejaVu-Sans","minFontSize":20},
+                                {"type":"text","text":"193g\n215 °C\n50-60 °C\n1,75 mm\n3","fill":"black","font":"DejaVu-Sans","minFontSize":20}
+                            ]
+                        },
+                        {"type":"text-wrap","text":"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.","fill":"black","font":"DejaVu-Sans","fontSize":20}
+                    ]
+                }
+            ]
+        }
+    ]
+}
+```

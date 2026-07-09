@@ -70,3 +70,77 @@ Six cards auto-place into a 3-column grid (two implicit rows), with a 24px gap o
 a `ColumnContainer`, mixing a forced-height image with unforced name/price text that splits the remaining height
 evenly — the same nesting pattern used throughout the other guides, just placed onto a grid instead of a row or
 column.
+
+## Template
+
+The same layout as a [template](/imagick-layout-engine-docs/reference/03-templates/). The PHP builds the six cards with a `foreach` over `$products`; a JSON tree has no loops, so each card is written out individually — this is the kind of template you'd typically build with a small `array_map()` over your product list rather than by hand:
+
+```json
+{
+    "type": "grid",
+    "templateColumns": [null, null, null],
+    "gap": 24,
+    "children": [
+        {
+            "type": "column",
+            "border": {"stroke": "#d4d4d4", "strokeWidth": 2},
+            "padding": 10,
+            "children": [
+                {"type":"image","file":"example-image-small.jpeg","mode":"fill","size":160},
+                {"type":"text","text":"Trail Runner","fill":"black","font":"DejaVu-Sans","fontSize":26,"gravity":"center"},
+                {"type":"text","text":"89,00 €","fill":"#16a34a","font":"DejaVu-Sans","fontSize":24,"gravity":"center"}
+            ]
+        },
+        {
+            "type": "column",
+            "border": {"stroke": "#d4d4d4", "strokeWidth": 2},
+            "padding": 10,
+            "children": [
+                {"type":"image","file":"example-image-small.jpeg","mode":"fill","size":160},
+                {"type":"text","text":"Alpine Boot","fill":"black","font":"DejaVu-Sans","fontSize":26,"gravity":"center"},
+                {"type":"text","text":"129,00 €","fill":"#16a34a","font":"DejaVu-Sans","fontSize":24,"gravity":"center"}
+            ]
+        },
+        {
+            "type": "column",
+            "border": {"stroke": "#d4d4d4", "strokeWidth": 2},
+            "padding": 10,
+            "children": [
+                {"type":"image","file":"example-image-small.jpeg","mode":"fill","size":160},
+                {"type":"text","text":"Rain Shell","fill":"black","font":"DejaVu-Sans","fontSize":26,"gravity":"center"},
+                {"type":"text","text":"149,00 €","fill":"#16a34a","font":"DejaVu-Sans","fontSize":24,"gravity":"center"}
+            ]
+        },
+        {
+            "type": "column",
+            "border": {"stroke": "#d4d4d4", "strokeWidth": 2},
+            "padding": 10,
+            "children": [
+                {"type":"image","file":"example-image-small.jpeg","mode":"fill","size":160},
+                {"type":"text","text":"Wool Beanie","fill":"black","font":"DejaVu-Sans","fontSize":26,"gravity":"center"},
+                {"type":"text","text":"24,00 €","fill":"#16a34a","font":"DejaVu-Sans","fontSize":24,"gravity":"center"}
+            ]
+        },
+        {
+            "type": "column",
+            "border": {"stroke": "#d4d4d4", "strokeWidth": 2},
+            "padding": 10,
+            "children": [
+                {"type":"image","file":"example-image-small.jpeg","mode":"fill","size":160},
+                {"type":"text","text":"Camp Mug","fill":"black","font":"DejaVu-Sans","fontSize":26,"gravity":"center"},
+                {"type":"text","text":"15,00 €","fill":"#16a34a","font":"DejaVu-Sans","fontSize":24,"gravity":"center"}
+            ]
+        },
+        {
+            "type": "column",
+            "border": {"stroke": "#d4d4d4", "strokeWidth": 2},
+            "padding": 10,
+            "children": [
+                {"type":"image","file":"example-image-small.jpeg","mode":"fill","size":160},
+                {"type":"text","text":"Trekking Poles","fill":"black","font":"DejaVu-Sans","fontSize":26,"gravity":"center"},
+                {"type":"text","text":"59,00 €","fill":"#16a34a","font":"DejaVu-Sans","fontSize":24,"gravity":"center"}
+            ]
+        }
+    ]
+}
+```

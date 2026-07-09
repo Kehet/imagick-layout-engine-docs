@@ -24,3 +24,19 @@ $container->draw($imagick, $x, $y, $width, $height);
 ```
 
 ![Four rectangles placed side-by-side horizontally, each taking an equal share of the width](../../../../assets/row-container.png)
+
+## Template
+
+The same layout as a [template](/imagick-layout-engine-docs/reference/03-templates/):
+
+```json
+{
+    "type": "row",
+    "children": [
+        { "type": "rectangle", "fill": "#fee2e2" },
+        { "type": "rectangle", "fill": "#fca5a5" },
+        { "type": "rectangle", "fill": "#dc2626" },
+        { "type": "rectangle", "fill": "#450a0a" }
+    ]
+}
+```

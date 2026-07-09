@@ -16,3 +16,17 @@ $container->draw($imagick, $x, $y, $width, $height);
 ```
 
 ![White centered text drawn on top of a background image](../../../../assets/stack-container.png)
+
+## Template
+
+The same layout as a [template](/imagick-layout-engine-docs/reference/03-templates/):
+
+```json
+{
+    "type": "stack",
+    "children": [
+        { "type": "image", "file": "example-image-large.jpeg", "mode": "fill" },
+        { "type": "text", "text": "Text over image", "fill": "#fff", "fontSize": 150, "gravity": "center" }
+    ]
+}
+```

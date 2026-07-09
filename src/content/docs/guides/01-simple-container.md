@@ -42,3 +42,19 @@ $imagick->setImageFormat('png');
 $imagick->writeImage(__DIR__.'/01-simple-container.png');
 ```
 
+## Template
+
+The same layout as a [template](/imagick-layout-engine-docs/reference/03-templates/):
+
+```json
+{
+    "type": "row",
+    "children": [
+        {"type":"rectangle","fill":"#fb4934"},
+        {"type":"rectangle","fill":"#b8bb26"},
+        {"type":"rectangle","fill":"#fabd2f"},
+        {"type":"rectangle","fill":"#83a598"}
+    ]
+}
+```
+

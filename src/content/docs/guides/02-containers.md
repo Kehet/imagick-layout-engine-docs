@@ -111,3 +111,43 @@ $root->draw($imagick, 0, 0, $width, $height);
 $imagick->setImageFormat('png');
 $imagick->writeImage(__DIR__ . '/02-containers.png');
 ```
+
+## Template
+
+The same layout as a [template](/imagick-layout-engine-docs/reference/03-templates/):
+
+```json
+{
+    "type": "column",
+    "padding": 20,
+    "children": [
+        {
+            "type": "row",
+            "children": [
+                {"type":"rectangle","fill":"#fb4934","padding":0,"size":200},
+                {"type":"rectangle","fill":"#b8bb26","padding":25,"size":200},
+                {"type":"rectangle","fill":"#fabd2f","padding":50,"size":200},
+                {"type":"rectangle","fill":"#83a598","padding":75,"size":200}
+            ]
+        },
+        {
+            "type": "row",
+            "children": [
+                {"type":"rectangle","fill":"#d3869b","margin":0},
+                {"type":"rectangle","fill":"#8ec07c","margin":25},
+                {"type":"rectangle","fill":"#fe8019","margin":50},
+                {"type":"rectangle","fill":"#fb4934","margin":75}
+            ]
+        },
+        {
+            "type": "row",
+            "children": [
+                {"type":"rectangle","fill":"#b8bb26","border":{"stroke":"#282828","strokeWidth":5},"margin":0,"padding":75},
+                {"type":"rectangle","fill":"#fabd2f","border":{"stroke":"#282828","strokeWidth":5},"margin":25,"padding":50},
+                {"type":"rectangle","fill":"#83a598","border":{"stroke":"#282828","strokeWidth":5},"margin":50,"padding":25},
+                {"type":"rectangle","fill":"#d3869b","border":{"stroke":"#282828","strokeWidth":5},"margin":75,"padding":0}
+            ]
+        }
+    ]
+}
+```
