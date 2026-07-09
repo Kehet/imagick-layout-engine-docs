@@ -43,6 +43,12 @@ $image->draw($imagick, $x, $y, $width, $height);
 
 ![A photo scaled to fill its box with FILL mode, with margin, padding, and a black border](../../../../assets/image.png)
 
+## Security
+
+`$file` is passed straight to `new Imagick($file)` with no validation — unlike the [template](/imagick-layout-engine-docs/reference/03-templates/) `image` node, this class does not check for ImageMagick coder/URI-scheme prefixes (`https:`, `msl:`, ...), a leading `|` (ImageMagick's pipe-delegate syntax, which executes the rest of the string as a shell command), or contain the path to a directory. If `$file` (or any part of it) comes from an untrusted source — user input, a form field, an uploaded config — validate/sanitize it yourself before constructing `Image`, e.g. by resolving it with `realpath()` and checking it stays inside an expected directory. Passing unsanitized untrusted input directly risks arbitrary local file reads (path traversal), arbitrary command execution (via the `|` pipe delegate), or SSRF/arbitrary-coder execution (the "ImageTragick" class of vulnerabilities, CVE-2016-3714).
+
+If you're building the tree from a template instead of constructing `Image` directly, use `Template::withSettings(new TemplateSettings(imageBaseDir: ...))` to get this containment automatically — see [Templates → Settings](/imagick-layout-engine-docs/reference/03-templates/#settings).
+
 ## Template
 
 The same image as a [template](/imagick-layout-engine-docs/reference/03-templates/):
